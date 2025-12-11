@@ -1,5 +1,6 @@
 package com.example.helpertesting
 
+import android.annotation.SuppressLint
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorFilter
@@ -15,11 +16,14 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat.enableEdgeToEdge
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class MainActivity : AppCompatActivity() {
     private lateinit var overlay: FrameLayout
@@ -37,7 +41,9 @@ class MainActivity : AppCompatActivity() {
         "This is your Profile Button"
     )
 
+    private lateinit var adapter: MyAdapter
     private val targets = mutableListOf<View>()
+    @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -47,34 +53,45 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        homeButton = findViewById(R.id.homeButton)
-        statsButton = findViewById(R.id.statsButton)
-        profileButton = findViewById(R.id.profileButton)
+        val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
+        adapter = MyAdapter(listOf("One", "Two", "Three", "Four" ,"Five", "Two", "Three", "Four" ,"Five" ))
 
-        overlay = layoutInflater.inflate(R.layout.overlay_tutorial, null) as FrameLayout
-        tipText = overlay.findViewById(R.id.tipText)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = adapter
 
-        addContentView(
-            overlay,
-            ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
-            )
-        )
+        findViewById<Button>(R.id.btnGetSelected).setOnClickListener {
+            val selected = adapter.getSelectedItems()
 
-        targets.add(homeButton)
-        targets.add(statsButton)
-        targets.add(profileButton)
-
-        overlay.findViewById<Button>(R.id.nextBtn).setOnClickListener {
-            gotoNextTip()
+            Toast.makeText(this, selected.toString(), Toast.LENGTH_SHORT).show()
         }
-
-        overlay.findViewById<Button>(R.id.prevBtn).setOnClickListener {
-            gotoPrevTip()
-        }
-
-        startTutorial()
+//        homeButton = findViewById(R.id.homeButton)
+//        statsButton = findViewById(R.id.statsButton)
+//        profileButton = findViewById(R.id.profileButton)
+//
+//        overlay = layoutInflater.inflate(R.layout.overlay_tutorial, null) as FrameLayout
+//        tipText = overlay.findViewById(R.id.tipText)
+//
+//        addContentView(
+//            overlay,
+//            ViewGroup.LayoutParams(
+//                ViewGroup.LayoutParams.MATCH_PARENT,
+//                ViewGroup.LayoutParams.MATCH_PARENT
+//            )
+//        )
+//
+//        targets.add(homeButton)
+//        targets.add(statsButton)
+//        targets.add(profileButton)
+//
+//        overlay.findViewById<Button>(R.id.nextBtn).setOnClickListener {
+//            gotoNextTip()
+//        }
+//
+//        overlay.findViewById<Button>(R.id.prevBtn).setOnClickListener {
+//            gotoPrevTip()
+//        }
+//
+//        startTutorial()
     }
     private fun startTutorial() {
         overlay.visibility = View.VISIBLE
